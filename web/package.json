@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "shared:build": "npm --prefix ../shared install --no-audit --no-fund",
+    "shared:build": "npm --prefix ../shared install --include=dev --no-audit --no-fund && npm --prefix ../shared run build",
     "predev": "npm run shared:build",
     "prebuild": "npm run shared:build",
     "dev": "next dev",

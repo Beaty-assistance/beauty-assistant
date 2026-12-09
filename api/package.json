@@ -6,7 +6,7 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "shared:build": "npm --prefix ../shared install --no-audit --no-fund",
+    "shared:build": "npm --prefix ../shared install --include=dev --no-audit --no-fund && npm --prefix ../shared run build",
     "prebuild": "npm run shared:build",
     "prestart:dev": "npm run shared:build",
     "build": "nest build",
