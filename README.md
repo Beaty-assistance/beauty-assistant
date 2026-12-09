@@ -1,1 +1,1 @@
-# beauty-assistance
+# beauty-assistant
