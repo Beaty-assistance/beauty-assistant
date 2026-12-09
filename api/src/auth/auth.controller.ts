@@ -7,6 +7,7 @@ import {
 } from '@beauty/shared';
 import { Body, Controller, HttpCode, HttpStatus, Post, Req, Res, UseGuards } from '@nestjs/common';
 import type { Request, Response } from 'express';
+import { StrictRateLimit } from '../common/rate-limit/rate-limit';
 import { getRequestMeta } from '../common/request-meta';
 import { AuthService } from './auth.service';
 import { clearTokensCookie, setTokensCookie } from './cookies';
@@ -18,6 +19,7 @@ import type { RequestUser } from './model';
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  @StrictRateLimit()
   @Post('sign-up')
   async signUp(
     @Req() req: Request,
@@ -29,6 +31,7 @@ export class AuthController {
     return result;
   }
 
+  @StrictRateLimit()
   @HttpCode(HttpStatus.OK)
   @Post('sign-in')
   async signIn(

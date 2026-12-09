@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule } from './auth/auth.module';
+import { rateLimitOptions } from './common/rate-limit/rate-limit';
 import { validateEnv } from './config/env';
 import { UserModule } from './user/user.module';
 
@@ -23,8 +26,14 @@ import { UserModule } from './user/user.module';
         synchronize: true, // тільки на старті, див. примітку нижче
       }),
     }),
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: rateLimitOptions,
+    }),
     UserModule,
     AuthModule,
   ],
+  // Rate limit every route (429 Too Many Requests over the limit).
+  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}
