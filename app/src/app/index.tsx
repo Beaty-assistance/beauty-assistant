@@ -40,7 +40,7 @@ export default function HomeScreen() {
         </ThemedView>
         
         <ThemedText type="code" style={styles.code}>
-          Beauty assistance
+          Beauty assistant v 2.0
         </ThemedText>
 
         <ThemedView type="backgroundElement" style={styles.stepContainer}>
